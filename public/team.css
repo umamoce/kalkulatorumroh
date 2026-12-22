@@ -1,0 +1,23 @@
+body{margin:0;background:#f3f7f6;font:15px/1.5 'Segoe UI',sans-serif;color:#123937}
+#access{min-height:100vh;display:grid;place-items:center;background:radial-gradient(ellipse at 85% 0,#24786b,transparent 60%),#0c3736;padding:22px;box-sizing:border-box}
+#access[hidden],#team[hidden],#desk[hidden],#workspace[hidden]{display:none!important}
+#access>div{background:white;width:min(100%,410px);padding:36px;border-radius:22px;box-sizing:border-box;box-shadow:0 24px 80px #00232344}
+#access h1,#team h2{margin:6px 0 15px;font-size:26px}
+#access small,#team small{letter-spacing:2px;color:#17776d;font-weight:bold}
+#access input,#team input,#team select,#desk input,#desk select{box-sizing:border-box;padding:12px;border:1px solid #cadaD8;border-radius:8px;max-width:100%;background:white;color:#143b38}
+#access input,#access button{width:100%;margin:6px 0 15px}
+#access button,#desk button,#team button{cursor:pointer;padding:11px 16px;background:#086e62;border:none;color:white;font-weight:600;border-radius:8px}
+#access .quiet,#team .quiet,#desk .quiet{background:#e3efec;color:#19544b}
+#team,#desk{margin:18px auto;padding:0 18px;max-width:1120px}
+body.full #team{margin:16px 28px 0 250px;max-width:none}
+#team .line,#desk .line{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#team .line>b{margin-right:auto}
+#team details,#desk article,#team article{border:1px solid #deebe7;background:white;border-radius:14px;margin:12px 0;padding:16px;overflow-wrap:anywhere}
+#team summary{font-weight:700;cursor:pointer}
+#team p,#desk p{margin:8px 0;color:#4b6865}
+#team .events{max-height:300px;overflow:auto}
+#team .events p,#desk .line{border-bottom:1px solid #e0ebe8;padding:10px 0}
+#team #notice,#access #message{font-size:14px;font-weight:600;color:#9c5017}
+#desk input[type=checkbox]{width:auto}
+@media(max-width:1000px){body.full #team{margin:14px auto}}
+@media print{#team,#access{display:none!important}}

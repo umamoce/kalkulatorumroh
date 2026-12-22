@@ -26,8 +26,8 @@ function validateBook(b){
  const history=(Array.isArray(b.history)?b.history:[]).slice(-1000).map(h=>({date:supText(h?.date,32),packageId:supText(h?.packageId,100),packageName:supText(h?.packageName,150),supplier:supText(h?.supplier,150),component:supText(h?.component,180),scope:supText(h?.scope,180),before:supText(h?.before,100),after:supText(h?.after,100),quoteDate:supText(h?.quoteDate,20)}));
  return {suppliers,quotes,history};
 }
-try{const raw=localStorage.getItem(SUP_KEY);if(raw)supBook=validateBook(JSON.parse(raw))}catch{}
-function saveSup(){try{localStorage.setItem(SUP_KEY,JSON.stringify(supBook));if(typeof renderAdmin==='function')renderAdmin();if(typeof window.queueSync==='function')window.queueSync();$('supplierStatus').textContent='Tersimpan lokal';return true}catch{$('supplierStatus').textContent='Gagal menyimpan — backup sekarang';return false}}
+try{const raw=window.v8Memory.getItem(SUP_KEY);if(raw)supBook=validateBook(JSON.parse(raw))}catch{}
+function saveSup(){try{window.v8Memory.setItem(SUP_KEY,JSON.stringify(supBook));if(typeof renderAdmin==='function')renderAdmin();if(typeof window.queueSync==='function')window.queueSync();$('supplierStatus').textContent='Dalam sesi';return true}catch{$('supplierStatus').textContent='Gagal menyimpan — backup sekarang';return false}}
 const supplierOf=q=>supBook.suppliers.find(s=>s.id===q.supplierId);
 function verificationToken(s=state){
  const identity=JSON.stringify([s.start,s.end,s.airline,s.flights,s.hotelM,s.hotelD,s.nightM,s.nightD,s.rows.map(r=>[supNorm(r[0]),r[3],r[4]])]);
