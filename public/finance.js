@@ -3,7 +3,7 @@ let finActive='',finEditing='',finPaying='';
 const finBook=()=>activePackage().finance, finFind=id=>finBook().items.find(r=>r.id===id), finPaid=r=>r.payments.reduce((a,p)=>a+p.amount,0), finRemain=r=>r.amount-finPaid(r);
 const finRows=(rows,columns)=>rows.length?rows.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+columns+'" class="muted">Belum ada data.</td></tr>';
 const finVal=id=>$(id).value, finSet=(id,v)=>$(id).value=v;
-function finCommit(next){try{next=cleanFinance(next);cleanCRM(activePackage().crm,next);const old=activePackage().finance;activePackage().finance=next;if(!persistVault()){activePackage().finance=old;throw Error('Penyimpanan penuh atau tidak tersedia. Unduh backup paket.')}refreshFinance();return true}catch(e){toast('Gagal: '+e.message);return false}}
+function finCommit(next){try{next=cleanFinance(next);Travel10.validate(activePackage(),next);cleanCRM(activePackage().crm,next);const old=activePackage().finance;activePackage().finance=next;if(!persistVault()){activePackage().finance=old;throw Error('Penyimpanan penuh atau tidak tersedia. Unduh backup paket.')}refreshFinance();return true}catch(e){toast('Gagal: '+e.message);return false}}
 function finCategory(){ $('finCategory').innerHTML=(finVal('finKind')==='income'?FIN_REVENUE:FIN_CATEGORIES).map(v=>'<option>'+esc(v)+'</option>').join('');}
 function finClearBill(){finEditing='';$('finBillForm').reset();finCategory();finSet('finDate',finLocalDate());finSet('finDue',finLocalDate());$('finBillSave').textContent='Simpan tagihan';$('finBillCancel').hidden=true;}
 function finClosePay(){finPaying='';$('finSettlement').hidden=true;$('finPayForm').reset();}
@@ -13,6 +13,7 @@ function finPLRows(b,t,a,raw=false){
  return vals.map(([l,p,v])=>[l,raw?p:rp(p),b.items.some(r=>r.recognized)?(raw?v:rp(v)):'—',b.items.some(r=>r.recognized)?(raw?v-p:rp(v-p)):'—']);
 }
 function refreshFinance(){
+ window.refresh10?.();
  if(typeof renderCRM==="function")renderCRM();
  const b=finBook();if(finActive!==activePackage().id){finActive=activePackage().id;finClearBill();finClosePay();$('finBillDetails').open=false;finSet('finSearch','');finSet('finFilter','all');}
  const t=finTotals(b),a=calculate(state),today=finLocalDate();

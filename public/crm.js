@@ -32,7 +32,7 @@ $('crmForm').onsubmit=e=>{
   const j={id:editingJ||'J-'+crypto.randomUUID().replaceAll('-','').slice(0,12).toUpperCase(),name:finVal('jName').trim(),phone:finVal('jPhone').trim(),sex:finVal('jSex'),type:finVal('jType'),room:finVal('jRoom').trim().toUpperCase(),docs:jChecks.map(k=>$(k).checked)};
   const pkg=activePackage(),old={finance:pkg.finance,crm:pkg.crm};
   if(jamaah().some(r=>r.id!==j.id&&r.phone===j.phone&&r.name.toLowerCase()===j.name.toLowerCase()))throw Error('Booking ini sudah ada.');
-  Object.assign(pkg,bookingNext(pkg,j,Number(finVal('jPrice')),finVal('jDue'),seatLimit()));
+  const next10=bookingNext(pkg,j,Number(finVal('jPrice')),finVal('jDue'),seatLimit());Travel10.validate(pkg,next10.finance);Object.assign(pkg,next10);
   if(!persistVault()){Object.assign(pkg,old);throw Error('Penyimpanan lokal gagal.')}
   $('crmForm').hidden=true;finClearBill();refreshFinance();toast('Booking tersimpan.');
  }catch(err){toast(err.message)}
@@ -44,9 +44,11 @@ $('jRows').onclick=e=>{
   const bill=finFind(d.cancel);
   if(!bill||bill.payments.length||bill.recognized||!jamaah().some(j=>j.id===d.cancel))return;
   if(!confirm('Batalkan booking '+bill.party+' dan hapus tagihan yang belum dibayar?'))return;
-  const pkg=activePackage(),prev=pkg.crm;
+  const pkg=activePackage(),prev=pkg.crm,refs=pkg.referrals;
+  if(Travel10.commission(pkg,d.cancel)?.fee)return toast('Selesaikan tagihan komisi dahulu.');
+  pkg.referrals=(refs||[]).filter(x=>x.id!==d.cancel);
   pkg.crm=prev.filter(j=>j.id!==d.cancel);
-  if(!finCommit({...pkg.finance,items:pkg.finance.items.filter(b=>b.id!==d.cancel)})){pkg.crm=prev;return}
+  if(!finCommit({...pkg.finance,items:pkg.finance.items.filter(b=>b.id!==d.cancel)})){pkg.crm=prev;pkg.referrals=refs;return}
   $('crmForm').hidden=true;finClearBill();finClosePay();toast('Booking dibatalkan.');
  }
  if(d.pay){finTab('bills');finPaying=d.pay;$('finPayForm').reset();finSet('finPayDate',finLocalDate());finRenderPay();$('finSettlement').scrollIntoView({block:'center'})}

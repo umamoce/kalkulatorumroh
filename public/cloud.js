@@ -5,7 +5,7 @@ const el=id=>document.getElementById(id), val=id=>el(id).value.trim();
 const esc8=x=>String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const stamp=x=>new Date(x).toLocaleString('id-ID'),price=n=>'Rp'+Number(n).toLocaleString('id-ID');
 let token='',email='',branch='',role='',rev='',dirty=false,busy=false,loading=false,editing=false,timer,last='',data,blocked=false;
-const status=s=>{el('notice').textContent=el('message').textContent=s;el('syncBadge').textContent=s};
+const status=s=>{el('result10').textContent=el('notice').textContent=el('message').textContent=s;el('syncBadge').textContent=s};
 async function post(route,body){
  const headers={apikey,'Content-Type':'application/json'};
  if(token)headers.Authorization='Bearer '+token;
@@ -15,6 +15,7 @@ async function post(route,body){
  if(!res.ok)throw Error(res.status===401?'Sesi habis atau akun tidak valid. Masuk kembali.':result.msg||result.message||'Permintaan gagal');
  return result;
 }
+const portalApi=(op,args={})=>post('/rest/v1/rpc/travel10',{op,args:{branch,rev,...args}});
 const rpc=(op,args={})=>post('/rest/v1/rpc/umroh8',{op,args:{branch,rev,...args}});
 const fail=e=>status('Gagal: '+e.message);
 const run=fn=>async e=>{
@@ -38,6 +39,11 @@ async function save(){
  busy=true;
  try{
   const result=await rpc('save',{data:JSON.parse(raw)});
+  if(last){
+   const prev=JSON.parse(last),now=JSON.parse(raw);
+   const identity=v=>JSON.stringify(v.packages.map(p=>[p.id,(p.crm||[]).map(j=>[j.id,j.name,j.phone])]));
+   if(identity(prev)!==identity(now))window.checkPortal10?.();
+  }
   rev=result.rev;last=raw;dirty=snapshot()!==raw;
   if(dirty)schedule();else status('Tersimpan di Supabase / '+new Date().toLocaleTimeString('id-ID'));
  }catch(err){blocked=true;throw Error(err.message+' Sinkronisasi dijeda. Unduh backup lokal sebelum memuat ulang.')}
@@ -65,7 +71,7 @@ function tools(){
  el('prospects8').innerHTML=vault.packages.map(p=>'<p><b>'+esc8(p.data.name)+'</b></p>'+((p.leads||[]).map(l=>'<p>'+esc8(l.name)+' / '+esc8(l.phone)+'</p>').join('')||'Belum ada calon jamaah.')).join('');
  const panel=async()=>{
   const info=await rpc('panel');
-  const labels={open:'Buka cabang',save:'Simpan paket',branch:'Tambah cabang',staff:'Akses staf',restore:'Pemulihan',pay:'Pembayaran',docs:'Dokumen',lead:'Calon jamaah'};
+  const labels={portal_grant:'Hubungkan portal',portal_revoke:'Cabut akses portal',open:'Buka cabang',save:'Simpan paket',branch:'Tambah cabang',staff:'Akses staf',restore:'Pemulihan',pay:'Pembayaran',docs:'Dokumen',lead:'Calon jamaah'};
   el('records8').innerHTML='<h3>Anggota cabang</h3>'+info.staff.map(x=>'<p>'+esc8(x.email)+' / '+esc8(x.job)+'</p>').join('')+
   (owner?'<form class="line" id="staff8"><input type="email" id="person8" placeholder="Email terverifikasi" required><select id="job8">'+['Operasional','Finance','Marketing','Admin','Cabut'].map(j=>'<option>'+j+'</option>').join('')+'</select><button>Atur akses</button></form><h3>Cabang baru</h3><form id="add8" class="line"><input required maxlength="70" id="name8" placeholder="Nama cabang"><button>Tambah cabang</button></form>':'')+
   '<h3>Aktivitas terakhir</h3><div class="events">'+info.logs.map(l=>'<p>'+stamp(l.stamp)+' / '+esc8(l.email)+' / '+esc8(l.job)+' / '+esc8(labels[l.action]||l.action)+' '+esc8(l.detail)+'</p>').join('')+'</div>'+
@@ -119,13 +125,18 @@ async function branches(){
  if(!options.some(x=>x.id===branch))branch=options[0]?.id||'';
  el('branch8').value=branch;
 }
+async function openPortal(){
+ const rows=await portalApi('mine');
+ el('access').hidden=true;el('team').hidden=false;el('identity8').textContent=email;el('reload8').onclick=run(openPortal);Travel10.portal(rows);status('Portal jamaah');
+}
 async function start(){
+ if(el('mode10').value==='portal'){await openPortal();return}
  await branches();el('access').hidden=true;el('team').hidden=false;
  el('identity8').textContent=email;
- if(!branch){status('Akun terverifikasi. Minta Owner memberikan akses cabang untuk email ini.');return}
+ if(!branch){await openPortal();return}
  const current=await rpc('open');role=current.job;rev=current.rev;data=current.data;
  el('identity8').textContent=role+' / '+email;
- if(['Owner','Admin'].includes(role)){await initWorkspace(data);tools()}else desk();
+ if(['Owner','Admin'].includes(role)){await initWorkspace(data);tools();Travel10.manager({api:portalApi,save,run,status})}else desk();
  status('Terhubung / '+role);
 }
 function restart(id){
@@ -157,7 +168,7 @@ el('join8').onclick=run(async()=>{
  if(password.length<12)throw Error('Gunakan minimal 12 karakter.');
  el('pass8').value='';
  await post('/auth/v1/signup',{email:val('email8'),password});
- status('Periksa email konfirmasi, lalu minta akses cabang kepada Owner.');
+ status('Periksa email konfirmasi. Jamaah dapat meminta admin menghubungkan booking. Staf dapat meminta akses Owner.');
 });
 const saved=sessionStorage.getItem('umroh8-switch');
 sessionStorage.removeItem('umroh8-switch');
