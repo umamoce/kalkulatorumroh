@@ -1,27 +1,25 @@
-# Umrah One — Kalkulator HPP & Harga Jual
+# Kalkulator HPP & Harga Jual Umroh — Universal
 
-Aplikasi statis HTML, CSS dan JavaScript. Versi ini mencakup vaksin meningitis Rp305.000 dan vaksin polio Rp250.000 sebagai anggaran awal per jamaah. Seluruh nilai dapat diubah dalam aplikasi.
+Aplikasi statis HTML, CSS, dan JavaScript untuk berbagai travel, maskapai, hotel, dan paket umroh. Nama travel, nama paket, maskapai utama, tanggal perjalanan, hotel, dan semua nama komponen biaya dapat disesuaikan. Jadwal penerbangan mendukung banyak segmen, masing-masing dengan maskapai, nomor penerbangan, rute, tanggal dan jam keberangkatan/kedatangan. Jadwal juga tercakup di laporan cetak dan CSV.
 
-## Deploy ke Vercel melalui GitHub
-1. Ekstrak ZIP ini. Buat repository GitHub baru (disarankan private).
-2. Unggah semua isi folder hasil ekstraksi ke root repository. Pastikan vercel.json dan folder public berada di root.
-3. Masuk https://vercel.com/new, import repository.
-4. Framework Preset: Other. Build Command: kosong, Output Directory: public (sudah ada di vercel.json).
-5. Klik Deploy. Tidak perlu environment variable, API key, database atau instalasi dependensi.
+## Deploy atau update Vercel
+1. Ekstrak ZIP ini. Buat repository GitHub atau gunakan repository yang telah menampung versi sebelumnya.
+2. Salin seluruh isi ZIP ke root repository, mengganti file versi lama. Pastikan vercel.json dan folder public berada di root.
+3. Jika baru, buka https://vercel.com/new dan import repository. Jika sudah terhubung ke Vercel, commit dan push perubahan untuk memicu deployment baru.
+4. Framework Preset: Other. Build Command: kosong; Output Directory: public (sudah diatur di vercel.json).
+5. Tidak membutuhkan environment variable, API key, database, atau instalasi dependensi.
 
-## Jalankan lokal
-Buka public/index.html melalui browser, atau dari root jalankan:
+## Uji lokal
+Buka public/index.html melalui browser, atau jalankan:
 ```sh
 python -m http.server 8000 --directory public
 ```
-Kemudian buka http://localhost:8000.
+Buka http://localhost:8000.
 
-## Alternatif Vercel CLI
-Dari folder root, jika Node.js tersedia, jalankan `npx vercel`, ikuti penyiapan proyek, kemudian `npx vercel --prod`.
-
-## Catatan
-- Data simulasi disimpan di localStorage browser, bukan di server. Data pada domain ChatGPT Sites tidak otomatis ikut berpindah ke domain Vercel.
-- Tidak ada login pada aplikasi ini. Repository private tidak otomatis membuat situs hasil deployment private. Atur Deployment Protection pada Vercel jika ingin membatasi akses ke data tarif internal.
-- Harga awal hotel, visa dan vaksin merupakan estimasi perencanaan, bukan kontrak. Konfirmasi biaya dan satuan sebelum publikasi harga jual.
-- Pengujian logika awal: 39 jamaah dan 1 TL, HPP Rp33.470.585/pax, rekomendasi Quad Rp36.400.000 pada target margin 7%.
-- Laporan CSV tersedia melalui aplikasi.
+## Penggunaan
+- Isi identitas paket dan nama hotel. Tambahkan segmen penerbangan sesuai jadwal; waktu yang dimasukkan adalah waktu lokal bandara. Jadwal bersifat manual dan tidak menghitung harga tiket maupun durasi hotel secara otomatis.
+- Masukkan jumlah jamaah per tipe kamar, tarif tiket, hotel, kurs, biaya petugas dan biaya operasional. Semua nama dan biaya dapat diganti, ditambah, atau dihapus.
+- Harga rekomendasi memperhitungkan cadangan biaya, saving, dan target margin terhadap omzet.
+- Seluruh angka bawaan adalah contoh anggaran yang dapat diubah (termasuk vaksin), bukan penawaran dari pemasok.
+- Data tersimpan di localStorage. Pada origin/browser yang sama, versi ini mempertahankan data versi terdahulu, menetralkan label biaya bawaan tertentu, dan memigrasikan jadwal paket asli jika maskapai/tanggal lama masih cocok. Klik Reset data untuk kembali ke template netral (menghapus simulasi lokal saat dikonfirmasi).
+- Data tidak otomatis berpindah antar perangkat atau domain. Tidak ada login atau database terpusat. Aktifkan proteksi deployment di Vercel jika diperlukan untuk tarif internal.
