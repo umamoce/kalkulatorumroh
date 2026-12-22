@@ -23,3 +23,6 @@ Buka http://localhost:8000.
 - Seluruh angka bawaan adalah contoh anggaran yang dapat diubah (termasuk vaksin), bukan penawaran dari pemasok.
 - Data tersimpan di localStorage. Pada origin/browser yang sama, versi ini mempertahankan data versi terdahulu, menetralkan label biaya bawaan tertentu, dan memigrasikan jadwal paket asli jika maskapai/tanggal lama masih cocok. Klik Reset data untuk kembali ke template netral (menghapus simulasi lokal saat dikonfirmasi).
 - Data tidak otomatis berpindah antar perangkat atau domain. Tidak ada login atau database terpusat. Aktifkan proteksi deployment di Vercel jika diperlukan untuk tarif internal.
+
+## Cetak laporan A4
+Pilih **Pratinjau & cetak** pada bagian Laporan proyeksi grup. Aplikasi membuat dokumen laporan tersendiri dari data terbaru: identitas, jadwal, hotel, strategi harga, proyeksi finansial dan seluruh rincian biaya. Pilih **Cetak / Simpan PDF** di pratinjau. Gunakan kertas A4, skala 100% (atau default), dan nonaktifkan header/footer bawaan browser agar hasil lebih bersih. Rincian biaya dimulai di halaman berikutnya; tabel panjang dapat melanjutkan ke halaman tambahan. Navigasi, form, tombol, dan dashboard tidak dicetak.
