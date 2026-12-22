@@ -47,7 +47,7 @@ function buildPrintReport(s, date = new Date()) {
     '<div class="pr-total">'+[['Subtotal biaya',money(a.base)],['Cadangan ('+pct(num(s.reserve))+')',money(a.buffer)],['Total HPP grup',money(a.total)],['HPP rata-rata / jamaah',a.p?money(a.hpp):'—']].map(x=>pair(...x)).join('')+'</div></section>'+
     '<p class="pr-disclaimer">Laporan ini merupakan simulasi internal berdasarkan data yang dimasukkan. Harga dan cakupan layanan harus dikonfirmasi sebelum publikasi. Nilai rupiah dibulatkan untuk tampilan; kalkulasi menggunakan angka dasar.</p>';
 }
-function refreshPrintReport(){$('printDocument').innerHTML=buildPrintReport(state)+(typeof buildAuditAppendix==='function'?buildAuditAppendix():'')}
+function refreshPrintReport(){$('printDocument').innerHTML=buildPrintReport(state)+(typeof buildAuditAppendix==='function'?buildAuditAppendix():'')+(typeof buildSmartAppendix==='function'?buildSmartAppendix():'')+(typeof buildSupplierAppendix==='function'?buildSupplierAppendix():'')+(typeof buildFinanceAppendix==='function'?buildFinanceAppendix():'')}
 function openPrintPreview(){
   refreshPrintReport();$('printPreview').hidden=false;document.body.classList.add('report-open');
   document.querySelectorAll('body > aside, body > .workspace').forEach(el=>el.inert=true);

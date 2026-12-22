@@ -1,0 +1,13 @@
+#crmStats,#crmForm:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:18px 0}
+#crmStats div{background:#edf7f4;padding:16px;border-radius:12px;color:#12574c}
+#crmStats b{display:block;font-size:19px;margin-top:7px}
+#crmForm{background:#f7fafb;padding:16px;border-radius:12px;align-items:end}
+#crmForm fieldset{border:0;padding:0;grid-column:span 1}
+#crmForm input[type=checkbox]{width:auto;margin:4px}
+#crmForm fieldset label{display:inline-flex;align-items:center}
+#crm small{display:block;color:#526776;margin:5px 0}
+#crm td{text-align:left;white-space:nowrap}
+#crm .package-toolbar>* ,#loginCloud>*{width:auto;max-width:100%}
+#crm p,#cloud p{font-size:13px;color:#526776;line-height:1.6}
+#crm [hidden],#cloud [hidden]{display:none!important}
+@media print{#crm,#cloud{display:none!important}}

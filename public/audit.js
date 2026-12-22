@@ -84,9 +84,10 @@ $('auditPreset').onclick=()=>{auditPlan=state.rows.map(r=>{const rule=classifyCo
 $('askAI').onclick=async()=>{
  const code=$('aiCode').value;
  if(!code){$('aiResult').textContent='Masukkan kode akses internal. Jika AI belum dikonfigurasi, gunakan analisis lokal.';return}
- if(!confirm('Kirim ringkasan biaya paket (tanpa identitas jamaah) ke penyedia AI?'))return;
+ if(!confirm('Kirim ringkasan biaya paket dan tarif supplier yang dipilih, jika ada (tanpa nama/kontak supplier atau identitas jamaah), ke penyedia AI?'))return;
  const snapshot=auditSignature, x=lastAnalysis||getAuditData(state,auditPlan);
  const data={pax:x.base.p,tl:x.base.tl,seat:state.seats,kurs:state.kurs,nights:[state.nightM,state.nightD],ticket:x.base.ticket,hotel:x.base.hotel,staffHotel:x.base.staff,total:x.base.total,hpp:x.base.hpp,recQuad:x.base.prices[0].rec,targetPrice:num($('marketTarget').value),saving:state.saving,marginTarget:state.target,rows:state.rows.map((r,i)=>({name:String(r[0]).slice(0,160),currency:r[2],nominal:r[1],basis:r[3],qty:r[4],total:x.base.costDetails[i],rule:classifyCost(r[0]).type})),scenario:{total:x.after.total,realSavings:x.realBase,movedCost:x.moved,recQuad:x.after.prices[0].rec},benchmarks:benchmarks.map(({name,date,price,status,details})=>({name,date,price,status,details}))};
+ if(typeof buildSupplierAIContext==='function'){const sc=buildSupplierAIContext();if(sc)data.supplierScenario=sc;}
  const b=$('askAI');b.disabled=true;$('aiResult').textContent='AI sedang menganalisis...';
  try{const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,data})});const j=await r.json();if(!r.ok)throw Error(j.error||'AI belum tersedia');if(snapshot!==auditSignature)$('aiResult').textContent='Data paket berubah selama analisis. Jalankan ulang untuk hasil terbaru.';else $('aiResult').textContent=j.analysis;}catch(e){$('aiResult').textContent='Analisis AI tidak tersedia: '+e.message+'. Analisis lokal tetap dapat digunakan.'}finally{b.disabled=false;$('aiCode').value=''}
 };

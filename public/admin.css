@@ -1,0 +1,13 @@
+aside{overflow-y:auto}aside nav{flex-shrink:0}
+#ops{padding:clamp(16px,3vw,30px);border-radius:20px;background:linear-gradient(115deg,#093836,#11675e);color:white;margin-bottom:20px}
+#ops h2{font-size:26px;letter-spacing:-.6px;color:white;margin:0}
+#ops .eyebrow{color:#f0ce88;letter-spacing:2px;font-weight:bold;font-size:11px}
+#ops a{color:white;text-decoration:underline}
+#adminCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:12px;margin-top:20px}
+#adminCards article{padding:16px;background:#ffffff12;border:1px solid #ffffff24;border-radius:13px}
+#adminCards strong{display:block;font-size:clamp(17px,1.6vw,24px);overflow-wrap:anywhere;margin:5px 0}
+#adminCards small,#adminCards span{color:#d1e9e5;font-size:12px}
+#adminSearch{max-width:230px}#adminRows progress{accent-color:#078779;display:block;height:7px}
+#adminRows td{text-align:left;white-space:nowrap}
+#syncBadge{display:inline-block;font-size:13px;color:#deffec;margin-top:12px}
+@media print{#ops,#departures{display:none!important}}
